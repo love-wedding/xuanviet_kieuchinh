@@ -10687,6 +10687,44 @@
     gridEl.innerHTML = html;
 })();
 </script>
+
+<script>
+(function () {
+    const music = document.getElementById('123');
+
+    if (!music) return;
+
+    let musicStarted = false;
+
+    function startMusic() {
+        if (musicStarted) return;
+
+        music.play().then(function () {
+            musicStarted = true;
+
+            // Gỡ sự kiện sau khi phát nhạc thành công
+            window.removeEventListener('wheel', startMusic);
+            window.removeEventListener('touchstart', startMusic);
+            window.removeEventListener('touchmove', startMusic);
+            window.removeEventListener('scroll', startMusic);
+        }).catch(function (error) {
+            console.log('Chờ thao tác tiếp theo để phát nhạc:', error);
+        });
+    }
+
+    // Máy tính: lăn chuột
+    window.addEventListener('wheel', startMusic, { passive: true });
+
+    // Điện thoại: chạm hoặc vuốt màn hình
+    window.addEventListener('touchstart', startMusic, { passive: true });
+    window.addEventListener('touchmove', startMusic, { passive: true });
+
+    // Dự phòng
+    window.addEventListener('scroll', startMusic, { passive: true });
+
+})();
+</script>
+
 </body>
 
 </html>
